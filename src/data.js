@@ -10,11 +10,11 @@ export const profile = {
     "Computer Engineering student at the University of Mumbai. I'm learning full-stack development and data analytics by building real projects.",
   availability: "Open to internships",
   location: "Mumbai, India",
-  email: "YOUR_EMAIL@example.com",
-  github: "https://github.com/YOUR_GITHUB_USERNAME",
-  linkedin: "https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/",
+  email: "maheshmangalarapu.05@gmail.com",
+  github: "https://github.com/mahesh280305",
+  linkedin: "https://www.linkedin.com/in/mahesh-mangalarapu/",
   // Put a square photo in the /public folder (e.g. public/photo.jpg) and set: photo: "photo.jpg"
-  photo: "",
+  photo: "Mahesh Photo.jpg",
   // Put your CV at public/resume.pdf — the Resume button appears automatically.
   resume: "resume.pdf",
   // Optional: free form endpoint from https://formspree.io, e.g. "https://formspree.io/f/abcdwxyz"

@@ -11,7 +11,7 @@ export const profile = {
   availability: "Open to internships",
   location: "Mumbai, India",
   email: "maheshmangalarapu.05@gmail.com",
-  github: "https://github.com/mahesh280305",
+  github: "https://github.com/mahesh-mangalarapu",
   linkedin: "https://www.linkedin.com/in/mahesh-mangalarapu/",
   // Put a square photo in the /public folder (e.g. public/photo.jpg) and set: photo: "photo.jpg"
   photo: "Mahesh Photo.jpg",

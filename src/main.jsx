@@ -13,6 +13,21 @@ import {
 const base = import.meta.env.BASE_URL;
 const asset = (p) => (p && !/^https?:/.test(p) ? base + p.replace(/^\//, "") : p);
 const isPlaceholder = (v) => /YOUR_/.test(v);
+const isMobile = () =>
+  typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+const emailHref = (to, { subject, body } = {}) => {
+  const params = [];
+  if (isMobile()) {
+    if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+    if (body) params.push(`body=${encodeURIComponent(body)}`);
+    return `mailto:${to}${params.length ? `?${params.join("&")}` : ""}`;
+  }
+  params.push("view=cm", "fs=1", `to=${encodeURIComponent(to)}`);
+  if (subject) params.push(`su=${encodeURIComponent(subject)}`);
+  if (body) params.push(`body=${encodeURIComponent(body)}`);
+  return `https://mail.google.com/mail/?${params.join("&")}`;
+};
 
 /* ---------- hooks ---------- */
 function useActiveSection(ids) {
@@ -115,12 +130,33 @@ function ContactForm() {
       } catch { setStatus("error"); }
     } else {
       const body = `${f.get("message")}\n\n${f.get("name")} (${f.get("email")})`;
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setStatus("mailto");
+      const href = emailHref(profile.email, { subject, body });
+      if (isMobile()) {
+        window.location.href = href;
+      } else {
+        window.open(href, "_blank", "noopener,noreferrer");
+      }
+      setStatus("compose");
     }
   };
   const copy = async () => {
-    try { await navigator.clipboard.writeText(profile.email); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profile.email);
+      } else {
+        const el = document.createElement("textarea");
+        el.value = profile.email;
+        el.setAttribute("readonly", "");
+        el.style.position = "fixed";
+        el.style.opacity = "0";
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
   };
 
   return (
@@ -142,7 +178,7 @@ function ContactForm() {
       <p className="form-status" role="status" aria-live="polite">
         {status === "sent" && "Message sent. I'll reply by email."}
         {status === "error" && "The message didn't send. Email me directly instead."}
-        {status === "mailto" && "Your email app opened with the message ready. Press send there to finish."}
+        {status === "compose" && "Email compose opened with your message ready. Press send there to finish."}
       </p>
     </form>
   );
@@ -338,7 +374,15 @@ function App() {
             <h2>Let's talk</h2>
             <p className="lead">I'm looking for internships and happy to chat about projects. I reply to every email.</p>
             <ul className="links">
-              <li><a href={`mailto:${profile.email}`}><Mail size={18} /> {isPlaceholder(profile.email) ? "Add your email" : profile.email}</a></li>
+              <li>
+                <a
+                  href={emailHref(profile.email)}
+                  target={isMobile() ? undefined : "_blank"}
+                  rel={isMobile() ? undefined : "noreferrer"}
+                >
+                  <Mail size={18} /> {isPlaceholder(profile.email) ? "Add your email" : profile.email}
+                </a>
+              </li>
               <li><a href={profile.github} target="_blank" rel="noreferrer"><Github size={18} /> GitHub <ArrowUpRight size={14} /></a></li>
               <li><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn <ArrowUpRight size={14} /></a></li>
             </ul>

@@ -1,0 +1,83 @@
+/* ===== White / light theme (loaded last; delete this import in main.jsx to go back to dark) ===== */
+:root{color:#16132b;background:#ffffff;--bg:#ffffff;--panel:#ffffff;--muted:#5d5a72;--line:rgba(30,25,70,.12);--purple:#6b4ef0;--cyan:#0e9f9a;color-scheme:light}
+body{background:radial-gradient(ellipse at 85% 0%,rgba(124,92,240,.10),transparent 38%),radial-gradient(ellipse at 0% 40%,rgba(14,159,154,.06),transparent 35%),#ffffff}
+.noise{opacity:.018}
+.progress-bar{background:linear-gradient(90deg,#6b4ef0,#0e9f9a)}
+
+/* header / nav */
+.site-header{background:transparent}
+.nav>a{color:#4a4763}
+.nav>a:hover,.nav>a.active{color:#16132b}
+.nav>a.active:not(.nav-cta){text-shadow:none;font-weight:700}
+.nav .nav-cta{color:#4b32c9;border-color:rgba(107,78,240,.45);background:rgba(107,78,240,.06)}
+.nav .nav-cta:hover{background:rgba(107,78,240,.12)}
+.menu-toggle{color:#16132b}
+.brand{color:#16132b}
+
+/* hero */
+.eyebrow{color:#5b46b8}
+.hero-lead{color:#55526b}
+.hero-lead strong{color:#16132b}
+.hero-meta{color:#6a6781}
+.typed-line{color:#6a6781}
+.typed-line span{color:#0e8f8a}
+.gradient-text{background:linear-gradient(105deg,#7c5cf0 5%,#5b6cf0 50%,#0e9f9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.button-primary{background:linear-gradient(110deg,#7c5cf0,#5a49d8);color:#fff;box-shadow:0 10px 28px rgba(107,78,240,.28)}
+.button-ghost{color:#2b2748;border-color:rgba(30,25,70,.22);background:#fff}
+.button-ghost:hover{border-color:#6b4ef0;color:#4b32c9}
+.scroll-cue{color:#6a6781}
+.float-chip{background:#fff;color:#3d3a5c;border-color:rgba(30,25,70,.12);box-shadow:0 8px 24px rgba(40,30,110,.10)}
+.orbit{border-color:rgba(107,78,240,.18)}
+/* code card stays dark on purpose: nice contrast on white */
+.core-card{box-shadow:0 30px 70px rgba(60,40,140,.28),0 0 0 1px rgba(107,78,240,.15)}
+
+/* stats */
+.stats-strip{background:#fff;box-shadow:0 10px 40px rgba(40,30,110,.07)}
+.stats-strip strong{background:linear-gradient(120deg,#16132b,#6b4ef0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats-strip>div>span{color:#6a6781}
+
+/* sections */
+.section-kicker{color:#5b46b8}
+.intro-text p{color:#55526b}
+.mini-facts span{color:#6a6781}
+.mini-facts strong{color:#0e8f8a}
+.section-heading>p{color:#6a6781}
+.skill-icon{color:#5b46b8;background:rgba(107,78,240,.09);border-color:rgba(107,78,240,.25)}
+.skill-card,.project-card,.service-card,.education-card{background:#fff;box-shadow:0 6px 24px rgba(40,30,110,.06)}
+.skill-card:hover,.project-card:hover,.service-card:hover{box-shadow:0 18px 44px rgba(60,40,160,.14);border-color:rgba(107,78,240,.45)}
+.service-card::before{background:radial-gradient(260px circle at 20% 0%,rgba(107,78,240,.10),transparent 60%)}
+.service-card p,.education-card p{color:#5d5a72}
+.education-card .edu-degree{color:#5b46b8}
+.skill-tags span,.project-tags span{color:#4a4763;background:#f4f2ff;border-color:rgba(107,78,240,.16)}
+.skill-note{color:#6a6781}
+.filter{color:#55526b;border-color:rgba(30,25,70,.16);background:#fff}
+.filter.active,.filter:hover{color:#fff;background:#6b4ef0;border-color:#6b4ef0}
+.project-top{color:#6a6781}
+.project-status{color:#0b7d77}
+.project-visual{background:radial-gradient(circle at 50% 55%,rgba(124,92,240,.22),transparent 40%),linear-gradient(130deg,#f1eeff,#e8f7f6)}
+.visual-caption{color:#5d5a72}
+.visual-orb{box-shadow:0 0 55px rgba(124,92,240,.35);opacity:.8}
+.project-content p{color:#5d5a72}
+.project-link{color:#5037d8}
+.muted-link{color:#8a869c}
+.journey-item p{color:#5d5a72}
+.journey-state{color:#5b46b8}
+
+/* contact + footer */
+.contact-section{background:radial-gradient(ellipse at 50% 100%,rgba(124,92,240,.14),transparent 58%),#f7f6ff}
+.contact-inner>p{color:#55526b}
+.contact-form label{color:#5d5a72}
+.contact-form input,.contact-form textarea{color:#16132b;background:#fff;border-color:rgba(30,25,70,.18)}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#9a96b0}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#6b4ef0;box-shadow:0 0 0 3px rgba(107,78,240,.16)}
+.form-actions .button-ghost{color:#2b2748;background:#fff;border:1px solid rgba(30,25,70,.22)}
+.form-actions .button-ghost:hover{border-color:#6b4ef0}
+.form-status{color:#0b7d77}
+.social-links a{color:#4a4763}
+.social-links a:hover{color:#5037d8}
+.footer{color:#6a6781}
+.back-top{color:#5b46b8}
+.footer .brand{color:#16132b}
+.cert{background:#fff}
+
+@media (max-width:900px){.nav{background:#fff;box-shadow:0 20px 40px rgba(40,30,110,.12)}}
